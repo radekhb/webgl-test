@@ -280,6 +280,9 @@ function initWebGL() {
             viewPosition: gl.getUniformLocation(shaderProgram, 'uViewPosition'),
         },
     };
+    
+    // Ensure canvas is properly sized after WebGL initialization
+    resizeCanvas();
 }
 
 // Create shader program
@@ -786,6 +789,7 @@ document.addEventListener('webkitfullscreenchange', resizeCanvas);
 document.addEventListener('mozfullscreenchange', resizeCanvas);
 document.addEventListener('MSFullscreenChange', resizeCanvas);
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', resizeCanvas);
 
 // Main function
 async function main() {
@@ -808,7 +812,8 @@ async function main() {
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     fullscreenBtn.addEventListener('click', toggleFullscreen);
     
-    resizeCanvas();
+    // Ensure canvas is properly sized after DOM is ready
+    setTimeout(resizeCanvas, 0);
     
     // Start rendering immediately with loading screen
     loadingStartTime = Date.now();
